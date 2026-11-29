@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icon.png">
+  <title>Pokémon Card Finder</title>
+  <meta name="theme-color" content="#0b1a3e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="stars stars-2"></div>
+    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d3f7a"/><stop offset="1" stop-color="#0c1b3d"/>
+        </linearGradient>
+        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#14305f"/><stop offset="1" stop-color="#081329"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#hillFar)" d="M0 260V150c120-60 240-80 360-40s230 40 340-10 260-90 380-40 230 50 360 0v200z"/>
+      <path fill="url(#hillNear)" d="M0 260V200c140-40 280-50 420-10s300 30 430-20 300-40 420 0 120 20 170 10v80z"/>
+      <g fill="#0a1730">
+        <path d="M120 205l-6-20-4 20zM132 203l-5-26-5 26zM146 206l-4-16-4 16z"/>
+        <path d="M980 196l-6-22-5 22zM994 195l-5-28-5 28zM1008 198l-4-17-4 17z"/>
+        <path d="M640 214l-5-18-4 18zM652 212l-4-24-5 24z"/>
+      </g>
+    </svg>
+    <div class="orbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.png" alt="" class="brand-icon">
+      <div class="brand-text">
+        <span class="brand-name">Pokémon</span>
+        <span class="brand-sub">Card Finder</span>
+      </div>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search by name, set, attack, ability, artist, anything..." autofocus>
+    </div>
+    <button id="deckButton" class="secondary deck-button"><span class="btn-icon" aria-hidden="true">ϟ</span> Deck to PDF</button>
+    <button id="cartButton" class="cart-button"><span class="btn-icon" aria-hidden="true">❖</span> Cart <span id="cartCount" class="badge">0</span></button>
+  </header>
+  <div class="energy-band" aria-hidden="true"></div>
+
+  <div class="filters" id="filters"></div>
+
+  <main>
+    <div class="results-bar">
+      <span id="resultCount"></span>
+      <div class="results-actions">
+        <button id="addAllButton" class="link-button">Add all shown to cart</button>
+        <button id="clearFiltersButton" class="link-button">Clear search</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="more"><button id="moreButton" class="secondary">Show more cards</button></div>
+  </main>
+
+  <aside id="cart" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="closeCart" class="icon-button" title="Close">✕</button>
+    </div>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-foot">
+      <button id="cartPdf" class="primary pdf-button">Make PDF</button>
+      <label class="check"><input id="cartOutlines" type="checkbox"> Draw thin cut lines around each card</label>
+      <label class="check"><input id="cartBacks" type="checkbox"> Add card backs (print double-sided)</label>
+      <div class="cart-foot-row">
+        <button id="clearCart" class="secondary">Empty cart</button>
+        <button id="downloadButton" class="secondary">Download images</button>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <div id="viewer" class="viewer" aria-hidden="true">
+    <div class="viewer-body">
+      <button id="closeViewer" class="icon-button viewer-close" title="Close">✕</button>
+      <img id="viewerImage" alt="">
+      <div class="viewer-info">
+        <h2 id="viewerTitle"></h2>
+        <dl id="viewerFields"></dl>
+        <button id="viewerCartButton" class="primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="deck" class="deck" aria-hidden="true">
+    <div class="deck-body">
+      <div class="deck-head">
+        <h2>Print a deck</h2>
+        <button id="closeDeck" class="icon-button" title="Close">✕</button>
+      </div>
+      <div class="deck-main">
+        <div class="deck-input">
+          <label for="deckText">Paste a deck list (PTCG Live or Limitless format)</label>
+          <textarea id="deckText" spellcheck="false" placeholder="Pokémon: 3&#10;2 Dragapult ex TWM 130&#10;1 Pidgeot ex OBF 164&#10;Trainer: 2&#10;4 Ultra Ball SVI 196&#10;4 Iono PAL 185&#10;Energy: 1&#10;6 Basic {P} Energy SVE 5"></textarea>
+          <button id="deckFind" class="secondary">Find cards</button>
+          <p class="deck-help">Each card uses its highest-rarity printing with the same game text (full arts first). Use the menu next to a card to pick a different one.</p>
+        </div>
+        <div class="deck-list-wrap">
+          <div id="deckSummary" class="deck-summary"></div>
+          <div id="deckList" class="deck-list"></div>
+        </div>
+      </div>
+      <div class="deck-foot">
+        <label class="check"><input id="deckOutlines" type="checkbox"> Draw thin cut lines around each card</label>
+        <label class="check"><input id="deckBacks" type="checkbox"> Add card backs (print double-sided)</label>
+        <span class="deck-note">Prints on a 300 × 225 mm page, 9 cards per page. Print at 100% / actual size.</span>
+        <button id="deckPdf" class="primary" disabled>Make PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="app.js"></script>
+  <script src="deck.js"></script>
+  <script src="magic.js"></script>
+</body>
+</html>
