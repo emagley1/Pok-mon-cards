@@ -5,34 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="icon.png">
   <title>Pokémon Card Finder</title>
-  <meta name="theme-color" content="#0b1a3e">
+  <meta name="theme-color" content="#07140d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="sky" aria-hidden="true">
     <div class="stars"></div>
     <div class="stars stars-2"></div>
-    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+    <svg class="pillar" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
       <defs>
-        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1d3f7a"/><stop offset="1" stop-color="#0c1b3d"/>
+        <linearGradient id="towerFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d4a2c"/><stop offset="1" stop-color="#06140c"/>
         </linearGradient>
-        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#14305f"/><stop offset="1" stop-color="#081329"/>
+        <linearGradient id="cloudFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a3414" stop-opacity=".9"/><stop offset="1" stop-color="#1a1408" stop-opacity=".2"/>
+        </linearGradient>
+        <linearGradient id="ridgeFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#10291a"/><stop offset="1" stop-color="#030a06"/>
         </linearGradient>
       </defs>
-      <path fill="url(#hillFar)" d="M0 260V150c120-60 240-80 360-40s230 40 340-10 260-90 380-40 230 50 360 0v200z"/>
-      <path fill="url(#hillNear)" d="M0 260V200c140-40 280-50 420-10s300 30 430-20 300-40 420 0 120 20 170 10v80z"/>
-      <g fill="#0a1730">
-        <path d="M120 205l-6-20-4 20zM132 203l-5-26-5 26zM146 206l-4-16-4 16z"/>
-        <path d="M980 196l-6-22-5 22zM994 195l-5-28-5 28zM1008 198l-4-17-4 17z"/>
-        <path d="M640 214l-5-18-4 18zM652 212l-4-24-5 24z"/>
+      <!-- Storm clouds lit from below by the fire on the horizon -->
+      <path fill="url(#cloudFill)" d="M0 210c60-30 120-34 190-14 40-36 110-40 160-6 50-28 120-26 170 8 60-24 130-20 180 12 50-30 120-34 180-4 50-26 130-30 190 6 60-26 120-24 190 4 40-12 60-14 180-10v120H0z" opacity=".7"/>
+      <!-- A tall stepped sky tower on its rocky island -->
+      <g fill="url(#towerFill)">
+        <path d="M1032 300V150h12v-24h-8v-12h44v12h-8v24h12v150z"/>
+        <path d="M1040 112V82h-6v-10h48v10h-6v30z"/>
+        <path d="M1046 72V46h-4v-8h36v8h-4v26z"/>
+        <path d="M1052 38V18l8-14 8 14v20z"/>
       </g>
+      <g fill="#ffcf4a" opacity=".55">
+        <rect x="1054" y="160" width="4" height="10" rx="1"/><rect x="1064" y="160" width="4" height="10" rx="1"/>
+        <rect x="1054" y="200" width="4" height="10" rx="1"/><rect x="1064" y="200" width="4" height="10" rx="1"/>
+        <rect x="1056" y="90" width="3" height="8" rx="1"/><rect x="1063" y="90" width="3" height="8" rx="1"/>
+      </g>
+      <path fill="url(#ridgeFill)" d="M0 320V262c70-22 150-30 230-12s150 12 240-14 190-30 280-4 160 26 250 8 120-34 190-44 150 6 250 30v94z"/>
     </svg>
-    <div class="orbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 
   <header class="topbar">
@@ -46,7 +57,7 @@
     <div class="search">
       <input id="search" type="search" placeholder="Search by name, set, attack, ability, artist, anything..." autofocus>
     </div>
-    <button id="deckButton" class="secondary deck-button"><span class="btn-icon" aria-hidden="true">ϟ</span> Deck to PDF</button>
+    <button id="deckButton" class="secondary deck-button"><span class="btn-icon" aria-hidden="true">Δ</span> Deck to PDF</button>
     <button id="cartButton" class="cart-button"><span class="btn-icon" aria-hidden="true">❖</span> Cart <span id="cartCount" class="badge">0</span></button>
   </header>
   <div class="energy-band" aria-hidden="true"></div>
@@ -125,8 +136,8 @@
   <div id="toast" class="toast"></div>
   <script src="vendor/jspdf.umd.min.js"></script>
   <script src="vendor/jszip.min.js"></script>
-  <script src="app.js?v=2"></script>
-  <script src="deck.js?v=2"></script>
-  <script src="magic.js?v=2"></script>
+  <script src="app.js?v=3"></script>
+  <script src="deck.js?v=3"></script>
+  <script src="magic.js?v=3"></script>
 </body>
 </html>

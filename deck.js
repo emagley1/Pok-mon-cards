@@ -207,7 +207,7 @@ async function makePdf(cards, btn, { outlines, backs }, fileLabel) {
       }
     };
     const back = backs
-      ? await slotImage(await createImageBitmap(await (await fetch(CARD_BACK)).blob()), '#0b1a3e')
+      ? await slotImage(await createImageBitmap(await (await fetch(CARD_BACK)).blob()), '#07140d')
       : null;
     const unique = new Set(cards.map((c) => c.id)).size;
     for (let start = 0; start < cards.length; start += perPage) {
