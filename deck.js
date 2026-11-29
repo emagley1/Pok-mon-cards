@@ -48,8 +48,18 @@ function cleanName(name) {
     .replace(/(\bEnergy)\s+Energy$/i, '$1').trim();
 }
 
-// Finds the printing a deck line names: "4 Charizard ex OBF 125", "4 Ultra Ball", "Iono PAL 185".
+// Finds the printing a deck line names: "4 Charizard ex OBF 125", "4 Ultra Ball", "Iono PAL 185",
+// "Meowth ex (62)" (card number only), "Boss's Orders [Ghetsis] (114)".
 function lookup(text) {
+  let num = null;
+  text = text.replace(/\s*(?:\(#?([A-Za-z]*\d+[A-Za-z]*)\)|#([A-Za-z]*\d+[A-Za-z]*))\s*$/, (m, a, b) => { num = a || b; return ''; })
+    .replace(/\s*\[[^\]]*\]/g, '').trim();
+  if (num) {
+    const name = cleanName(text);
+    const named = deck.byName.get(deckKey(name)) || [];
+    // Newest set first, so "(62)" means the most recent printing with that number.
+    return { name, card: named.find((c) => numKey(c.fields.Number) === numKey(num)) || null };
+  }
   const tokens = text.split(/\s+/);
   if (/^PH$/i.test(tokens[tokens.length - 1])) tokens.pop();
   if (tokens.length >= 3) {
