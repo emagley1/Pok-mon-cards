@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -114,6 +114,11 @@
       </div>
       <div class="deck-main">
         <div class="deck-input">
+          <div class="deck-presets-wrap">
+            <span class="deck-presets-label">Ready-made decks</span>
+            <div id="deckPresets" class="deck-presets"></div>
+            <div id="deckPresetInfo" class="deck-preset-info"></div>
+          </div>
           <label for="deckText">Paste a deck list (PTCG Live or Limitless format)</label>
           <textarea id="deckText" spellcheck="false" placeholder="Pokémon: 3&#10;2 Dragapult ex TWM 130&#10;1 Pidgeot ex OBF 164&#10;Trainer: 2&#10;4 Ultra Ball SVI 196&#10;4 Iono PAL 185&#10;Energy: 1&#10;6 Basic {P} Energy SVE 5"></textarea>
           <button id="deckFind" class="secondary">Find cards</button>
@@ -136,8 +141,8 @@
   <div id="toast" class="toast"></div>
   <script src="vendor/jspdf.umd.min.js"></script>
   <script src="vendor/jszip.min.js"></script>
-  <script src="app.js?v=3"></script>
-  <script src="deck.js?v=3"></script>
-  <script src="magic.js?v=3"></script>
+  <script src="app.js?v=4"></script>
+  <script src="deck.js?v=4"></script>
+  <script src="magic.js?v=4"></script>
 </body>
 </html>

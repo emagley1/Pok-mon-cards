@@ -348,6 +348,14 @@ main { padding: 0 24px 60px; }
 }
 .deck-input textarea:focus { border-color: var(--gold); box-shadow: 0 0 18px rgba(255, 170, 40, .25), inset 0 2px 10px rgba(0, 0, 0, .35); }
 .deck-input textarea::placeholder { color: #7fa38a; }
+.deck-presets-wrap { display: flex; flex-direction: column; gap: 6px; }
+.deck-presets-label { color: var(--gold); font-family: var(--heading); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.deck-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.deck-preset { padding: 6px 12px; font-size: 13px; border-radius: 999px; }
+.deck-preset.active { background: var(--gold-grad); color: #1d1400; font-weight: 700; border-color: transparent; }
+.deck-preset-info { color: var(--muted); font-size: 12px; min-height: 0; }
+.deck-preset-info b { color: var(--gold-light); }
+.deck-preset-info a { color: var(--gold); }
 .deck-help { margin: 0; color: var(--muted); font-size: 13px; }
 .deck-list-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .deck-summary { color: var(--muted); padding: 2px 4px 10px; }

@@ -73,6 +73,10 @@ function lookup(text) {
       }
       return { name, card: null };
     }
+    // A set code we don't know (e.g. MEE for Mega Evolution energy): drop it and go by name.
+    if (/^[A-Z][A-Z0-9-]{1,5}$/.test(code) && /^[A-Za-z]*\d+[A-Za-z]*$/.test(num)) {
+      return { name: cleanName(tokens.slice(0, -2).join(' ')), card: null };
+    }
   }
   return { name: cleanName(tokens.join(' ')), card: null };
 }
@@ -261,7 +265,43 @@ function openDeck(open) {
   if (open) $('deckText').focus();
 }
 
+// Ready-made decks from data/decks.json. Each one has a link: #deck=<id> opens it straight in this window.
+let presets = [];
+
+function loadPreset(id) {
+  const d = presets.find((x) => x.id === id);
+  if (!d) return false;
+  $('deckText').value = d.list;
+  try { localStorage.setItem('pokemon-deck', d.list); } catch { /* not saved */ }
+  findDeckCards();
+  document.querySelectorAll('.deck-preset').forEach((b) => b.classList.toggle('active', b.dataset.id === id));
+  const info = $('deckPresetInfo');
+  info.replaceChildren(el('b', { textContent: d.name }), ` · ${d.tag} · ${d.source}`);
+  if (d.url) info.append(' · ', el('a', { href: d.url, target: '_blank', rel: 'noopener', textContent: 'source' }));
+  return true;
+}
+
+function openPresetFromHash() {
+  const m = location.hash.match(/deck=([\w-]+)/);
+  if (m && loadPreset(m[1])) openDeck(true);
+}
+
+async function initPresets() {
+  try {
+    presets = await (await fetch('data/decks.json?v=4')).json();
+  } catch { return; }
+  $('deckPresets').replaceChildren(...presets.map((d) => {
+    const b = el('button', { className: 'deck-preset secondary', textContent: d.name, title: `${d.tag} · ${d.source}` });
+    b.dataset.id = d.id;
+    b.onclick = () => { history.replaceState(null, '', '#deck=' + d.id); loadPreset(d.id); };
+    return b;
+  }));
+  openPresetFromHash();
+  window.addEventListener('hashchange', openPresetFromHash);
+}
+
 function initDeck() {
+  initPresets();
   indexCatalog();
   try { $('deckText').value = localStorage.getItem('pokemon-deck') || ''; } catch { /* no saved deck */ }
   $('deckText').oninput = debounce(() => {
