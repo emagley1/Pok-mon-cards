@@ -225,7 +225,13 @@ async function makePdf(cards, btn, { outlines, backs }, fileLabel) {
         const card = page[slot];
         if (!images.has(card.id)) {
           btn.textContent = `Preparing ${images.size + 1} of ${unique}...`;
-          images.set(card.id, await slotImage(await loadBitmap(card)));
+          let bitmap;
+          try {
+            bitmap = await loadBitmap(card);
+          } catch (err) {
+            throw new Error(`Couldn't load the picture of ${title(card)} (${card.fields.Set} #${card.fields.Number}): ${err.message}`);
+          }
+          images.set(card.id, await slotImage(bitmap));
         }
         draw(images.get(card.id), 'card' + card.id, slot);
       }
@@ -238,7 +244,7 @@ async function makePdf(cards, btn, { outlines, backs }, fileLabel) {
     saveBlob(doc.output('blob'), `Pokemon ${fileLabel} ${stamp()}.pdf`);
     toast(`Saved a PDF with ${cards.length} cards`);
   } catch (err) {
-    toast('Something went wrong making the PDF');
+    toast(`Something went wrong making the PDF. ${err?.message || err}`, 12000);
     console.error(err);
   }
   btn.textContent = label;

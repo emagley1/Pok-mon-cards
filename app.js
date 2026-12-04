@@ -210,13 +210,16 @@ async function cardJpeg(card) {
 }
 
 async function loadBitmap(card) {
-  const url = imageUrl(card);
+  // The CDN only sends its CORS header when asked and doesn't mark its responses as varying
+  // by it, so a copy the browser saved from a plain <img> load (grid, viewer, an earlier visit)
+  // is refused here. A query string the CDN ignores keeps this request in a cache entry of its
+  // own; if that is still refused, skip the cache altogether.
+  const url = imageUrl(card) + '?cors=1';
   let res;
   try {
-    res = await fetch(url);
+    res = await fetch(url, { mode: 'cors' });
   } catch {
-    // A copy cached without the CORS header (from an earlier visit) is refused; skip the cache.
-    res = await fetch(url, { cache: 'reload' });
+    res = await fetch(url, { mode: 'cors', cache: 'reload' });
   }
   if (!res.ok) throw new Error(`Image ${url} returned ${res.status}`);
   return createImageBitmap(await res.blob());
@@ -280,12 +283,12 @@ function closeViewer() {
 // ---- Misc ----
 
 let toastTimer;
-function toast(msg) {
+function toast(msg, ms = 3500) {
   const t = $('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
 
 function debounce(fn, ms) {
