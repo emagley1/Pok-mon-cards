@@ -178,7 +178,11 @@ async function slotImage(bitmap, fill = '#fff') {
     ctx.drawImage(bitmap, 0, 0, w, h);
   }
   bitmap.close?.();
-  return canvas.toDataURL('image/jpeg', 0.92);
+  const data = canvas.toDataURL('image/jpeg', 0.92);
+  // Free the canvas memory now: iPad and iPhone browsers cap total canvas memory and fail
+  // once a big deck has made dozens of them.
+  canvas.width = canvas.height = 0;
+  return data;
 }
 
 const CARD_BACK = 'data/card-back.png';
