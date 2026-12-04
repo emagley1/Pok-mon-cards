@@ -210,8 +210,16 @@ async function cardJpeg(card) {
 }
 
 async function loadBitmap(card) {
-  const blob = await (await fetch(imageUrl(card))).blob();
-  return createImageBitmap(blob);
+  const url = imageUrl(card);
+  let res;
+  try {
+    res = await fetch(url);
+  } catch {
+    // A copy cached without the CORS header (from an earlier visit) is refused; skip the cache.
+    res = await fetch(url, { cache: 'reload' });
+  }
+  if (!res.ok) throw new Error(`Image ${url} returned ${res.status}`);
+  return createImageBitmap(await res.blob());
 }
 
 function safeName(s) {
@@ -238,9 +246,12 @@ let viewerCard = null;
 
 function openViewer(card) {
   viewerCard = card;
-  // Show the small scan instantly, then swap in the full-size one.
+  // Show the small scan instantly, then swap in the full-size one. The full-size one loads in CORS
+  // mode: the image CDN only sends its CORS header when asked, so a plain <img> load would cache a
+  // copy that the PDF and download features (which fetch the same URL) are then refused.
   $('viewerImage').src = thumbUrl(card);
   const big = new Image();
+  big.crossOrigin = 'anonymous';
   big.onload = () => { if (viewerCard === card) $('viewerImage').src = big.src; };
   big.src = imageUrl(card);
   $('viewerTitle').textContent = title(card);
